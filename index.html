@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ÉLÉGANCE COIFFURE — Salon & Barber</title>
+  <meta name="description" content="ÉLÉGANCE COIFFURE — Salon premium : coupes, colorations, barber, soins, boutique produits, espace détente." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    :root{
+      --bg:#1cc9c9;
+      --card:#0f0f10;
+      --muted:#cfc6bd;
+      --gold:#caa14a;
+      --accent:#d4aa49;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1140px;
+      --radius:14px;
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,#19b4b9 0%, #0b0b0b 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      min-height:100vh;
+    }
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:22px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:linear-gradient(90deg,var(--glass-2), rgba(255,255,255,0.012));border-radius:12px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b8862f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#081;box-shadow:0 10px 30px rgba(202,161,74,0.12);font-size:20px}
+    h1{font-size:20px;margin:0}
+    .tag{color:var(--muted);font-size:13px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--gold)}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:22px}
+    .hero-left{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px}
+    .kicker{color:var(--gold);font-weight:700;letter-spacing:1px}
+    .hero-title{font-size:32px;margin:6px 0 8px}
+    .hero-desc{color:var(--muted);margin-bottom:14px}
+    .cta{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--gold),#d9b85a);color:#030; font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(210,170,73,0.12)}
+    .secondary{margin-left:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-decoration:none}
+    .hero-right{border-radius:14px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .hero-right img{width:100%;display:block;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.05)}
+    /* Sections */
+    .section{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;transition:transform .28s ease, box-shadow .28s ease;cursor:pointer}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+    .card h3{margin:8px 0 6px}
+    .muted{color:var(--muted);font-size:14px}
+    /* Services list */
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .service{display:flex;gap:12px;align-items:flex-start;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border-radius:12px}
+    .service img{width:90px;height:80px;object-fit:cover;border-radius:10px}
+    .price{margin-left:auto;font-weight:700;color:var(--gold)}
+    /* Amenities */
+    .amenities{display:flex;gap:12px;flex-wrap:wrap}
+    .amenity{padding:10px 12px;border-radius:10px;background:var(--glass);color:var(--muted);font-weight:600}
+    /* Team */
+    .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .member{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));text-align:center}
+    .member img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    /* Products */
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .product{padding:12px;border-radius:10px;background:var(--card);text-align:center}
+    .product img{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+    /* Contact / booking */
+    .contact-card{display:flex;gap:18px;padding:18px;border-radius:12px;align-items:center;flex-wrap:wrap}
+    .contact-card .left{flex:1;min-width:260px}
+    .contact-card form{display:flex;flex-direction:column;gap:10px;min-width:280px}
+    input[type=text], input[type=email], input[type=tel], textarea, select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:#fff}
+    button[type=submit]{padding:12px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--gold),#d9b85a);font-weight:700;cursor:pointer}
+    /* Price table */
+    .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .price-card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));}
+    .price-card h4{margin:6px 0}
+    /* Footer */
+    footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    footer a{color:var(--muted);text-decoration:none;margin-left:12px}
+    /* Small interactive accent following pointer */
+    .pointer-accent{position:fixed;pointer-events:none;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--gold),var(--accent));mix-blend-mode:screen;box-shadow:0 6px 20px rgba(212,170,73,0.2);z-index:9999}
+    /* Animations */
+    .fade-up{opacity:0;transform:translateY(18px);transition:all .6s ease-out}
+    .fade-up.show{opacity:1;transform:translateY(0)}
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .team{grid-template-columns:repeat(2,1fr)}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .prices{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .gallery img{height:120px}
+      header{flex-direction:column;gap:10px}
+      .hero-title{font-size:26px}
+      .products{grid-template-columns:1fr}
+      .team{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Curseur animé -->
+  <div class="pointer-accent" id="cursor"></div>
+
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">EC</div>
+        <div>
+          <h1>ÉLÉGANCE COIFFURE</h1>
+          <div class="tag">Salon • Barber • Soins • Boutique</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#team">Équipe</a>
+        <a href="#products">Boutique</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="kicker">Bienvenue</div>
+        <div class="hero-title">Sublimez votre style — Coupe, couleur & barber</div>
+        <div class="hero-desc">
+          Salon premium à Great Sudbury : coupe moderne, colorations sur mesure, soins capillaires professionnels, espace détente avec mini-billard et boissons.
+        </div>
+        <a class="cta" href="#contact">Réserver maintenant</a>
+        <a class="secondary" href="#services">Nos services</a>
+
+        <div class="section" style="margin-top:16px">
+          <div class="grid">
+            <div class="card fade-up">
+              <h3>Espace détente</h3>
+              <p class="muted">Mini billard, frigo boissons, cafés & wi-fi — parfait entre deux rendez-vous.</p>
+            </div>
+            <div class="card fade-up">
+              <h3>Boutique produits</h3>
+              <p class="muted">Shampoings, soins, cires et outils professionnels des meilleures marques.</p>
+            </div>
+            <div class="card fade-up">
+              <h3>Événements & privatisation</h3>
+              <p class="muted">Ateliers coiffure, soirées VIP, séances make-over pour mariages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1b4b2d5b4643f0b6" alt="Salon moderne coiffure">
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <h2>Nos Services</h2>
+      <div class="services">
+        <div class="service fade-up">
+          <img src="https://i.pinimg.com/originals/65/0e/94/650e94db8d8998eae75f5384196bc750.jpg" alt="Coupe homme">
+          <div>
+            <h3>Coupe & Styling</h3>
+            <div class="muted">Coupe homme / femme, coiffage tendance et finitions.</div>
+          </div>
+          <div class="price">À partir de 18$</div>
+        </div>
+
+        <div class="service fade-up">
+          <img src="https://i.pinimg.com/736x/05/a4/4b/05a44b995b6b23561c9d52fa15a55e49.jpg" alt="Coloration">
+          <div>
+            <h3>Coloration & Balayage</h3>
+            <div class="muted">Teinture, balayage, mèches, ombré—conseil personnalisé.</div>
+          </div>
+          <div class="price">À partir de 45$</div>
+        </div>
+
+        <div class="service fade-up">
+          <img src="https://archzine.fr/wp-content/uploads/2017/10/coupe-de-cheveux-garcon-degrade-afro-americain-coiffure-homme-long-dessus-700x530.jpg" alt="Barber">
+          <div>
+            <h3>Barber & Rasage</h3>
+            <div class="muted">Taille de barbe, contours nets, rasage traditionnel.</div>
+          </div>
+          <div class="price">À partir de 25$</div>
+        </div>
+
+        <div class="service fade-up">
+          <img src="https://www.culturefemme.com/wp-content/uploads/2021/08/soin-capillaire.jpg" alt="Soins capillaires">
+          <div>
+            <h3>Soins & Traitements</h3>
+            <div class="muted">Kératine, hydratation, botox capillaire et soins réparateurs.</div>
+          </div>
+          <div class="price">À partir de 30$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="section">
+      <h2>Équipements & Confort</h2>
+      <div class="amenities fade-up">
+        <div class="amenity">Mini-billard</div>
+        <div class="amenity">Frigo & boissons</div>
+        <div class="amenity">Wi-Fi gratuit</div>
+        <div class="amenity">Espace enfants</div>
+        <div class="amenity">Coin coiffure VIP</div>
+        <div class="amenity">Parking & accessibilité</div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="section">
+      <h2>Tarifs (exemples)</h2>
+      <div class="prices">
+        <div class="price-card fade-up">
+          <h4>Coupe homme</h4>
+          <div class="muted">Shampooing + coupe + styling</div>
+          <div style="margin-top:10px;font-weight:700">18$</div>
+        </div>
+        <div class="price-card fade-up">
+          <h4>Coupe femme</h4>
+          <div class="muted">Consultation + coupe + brushing</div>
+          <div style="margin-top:10px;font-weight:700">30$</div>
+        </div>
+        <div class="price-card fade-up">
+          <h4>Coloration complète</h4>
+          <div class="muted">Coloration + soin</div>
+          <div style="margin-top:10px;font-weight:700">À partir de 60$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section">
+      <h2>Notre Équipe</h2>
+      <div class="team">
+        <div class="member fade-up">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=18bb3c" alt="Coiffeuse">
+          <h4>Amélie — Styliste senior</h4>
+          <div class="muted">Spécialiste coloration & coupes femme.</div>
+        </div>
+        <div class="member fade-up">
+          <img src="https://media.11alive.com/assets/WXIA/images/bdfb4c2d-9146-4be2-a61d-297df2f3f787/bdfb4c2d-9146-4be2-a61d-297df2f3f787_1920x1080.jpg" alt="Barber">
+          <h4>Marc — Barber</h4>
+          <div class="muted">Expert contours et rasage traditionnel.</div>
+        </div>
+        <div class="member fade-up">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f9f2d" alt="Coiffeur junior">
+          <h4>Lina — Junior stylist</h4>
+          <div class="muted">Coupe moderne & styling créatif.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <h2>Boutique — Produits professionnels</h2>
+      <div class="products">
+        <div class="product fade-up">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/799268/6029132d76bf3_compress.jpg" alt="Shampoing professionnel">
+          <div><strong>Shampoing réparateur</strong></div>
+          <div class="muted">250ml • 18$</div>
+        </div>
+        <div class="product fade-up">
+          <img src="https://tse1.explicit.bing.net/th/id/OIP.wbbPQASJscRavWfKp-mf0AHaHa?w=1100&h=1100&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Masque">
+          <div><strong>Masque hydratant</strong></div>
+          <div class="muted">200ml • 25$</div>
+        </div>
+        <div class="product fade-up">
+          <img src="https://m.media-amazon.com/images/I/711PIxJuj1L.jpg" alt="Cire coiffante">
+          <div><strong>Cire coiffante</strong></div>
+          <div class="muted">100ml • 12$</div>
+        </div>
+        <div class="product fade-up">
+          <img src="https://img.freepik.com/premium-photo/hairdresser-is-using-hair-spray-fix-short-hairstyle-young-brunette-woman-sitting-hair-salon_141172-10204.jpg" alt="Spray">
+          <div><strong>Spray finition</strong></div>
+          <div class="muted">150ml • 14$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section">
+      <h2>Galerie</h2>
+      <div class="gallery fade-up">
+        <img src="https://i.pinimg.com/originals/c7/85/38/c785387ab8de5af872baf747d0346feb.jpg" alt="Salon intérieur">
+        <img src="https://1.bp.blogspot.com/-zv5_agwZdUg/XYneAnrNaKI/AAAAAAAADuk/2uC3z6p7XKglAUGHmxEHM8tQRpFBuuQ8gCLcBGAsYHQ/s1600/14.jpg" alt="Coiffure moderne">
+        <img src="https://www.barberstation.com.au/img/BannerE.jpg" alt="Barber station">
+        <img src="https://img.freepik.com/photos-premium/photo-ensemble-produits-coiffure-etageres_1055425-2151.jpg" alt="Produits coiffure">
+      </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="contact" class="section">
+      <h2>Contact & Réservation</h2>
+      <div class="contact-card">
+        <div class="left">
+          <h3>Appelez ou écrivez-nous</h3>
+          <p class="muted">Téléphone : <strong>705-688-8570</strong></p>
+          <p class="muted">Email : <strong>djibrilnkeubou@gmail.com</strong></p>
+          <p class="muted">Adresse : <strong>55 Stacey Cres, Great Sudbury</strong></p>
+          <p class="muted">Horaires : Lun–Sam 9:00–19:00 • Dim 10:00–16:00</p>
+          <div style="margin-top:12px">
+            <a class="cta" href="tel:+17056888570">Appeler maintenant</a>
+            <a class="secondary" href="mailto:djibrilnkeubou@gmail.com">Envoyer un email</a>
+          </div>
+        </div>
+        <div class="right">
+          <form id="bookingForm">
+            <input type="text" id="bname" placeholder="Votre nom *" required />
+            <input type="tel" id="bphone" placeholder="Téléphone *" required />
+            <input type="email" id="bemail" placeholder="Email" />
+            <select id="bservice" required>
+              <option value="">Choisir un service *</option>
+              <option>Coupe homme</option>
+              <option>Coupe femme</option>
+              <option>Coloration</option>
+              <option>Barber</option>
+              <option>Soin capillaire</option>
+            </select>
+            <input type="text" id="bdate" placeholder="Date souhaitée (ex: 2025-12-01)" />
+            <textarea id="bmsg" rows="3" placeholder="Message (préférence coiffeur, remarques)"></textarea>
+            <button type="submit">Envoyer la réservation</button>
+            <div id="formMsg" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>© <span id="year"></span> ÉLÉGANCE COIFFURE — Tous droits réservés</div>
+      <div>
+        <a href="#services">Services</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Curseur personnalisé
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    });
+
+    // Simulate booking form submission
+    const form = document.getElementById('bookingForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bname').value.trim();
+      const phone = document.getElementById('bphone').value.trim();
+      const service = document.getElementById('bservice').value;
+      if(name && phone && service){
+        formMsg.style.color = 'lightgreen';
+        formMsg.textContent = "Merci ! Votre demande de réservation a été envoyée (simulation). Nous vous contacterons sous peu.";
+        form.reset();
+      } else {
+        formMsg.style.color = 'orange';
+        formMsg.textContent = "Veuillez renseigner votre nom, téléphone et choisir un service.";
+      }
+    });
+
+    // Fade-up animation on scroll
+    const faders = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    faders.forEach(el => observer.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
